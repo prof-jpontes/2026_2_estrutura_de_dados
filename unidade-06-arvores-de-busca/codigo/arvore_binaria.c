@@ -60,9 +60,7 @@ int buscar(No* atual, int valor){
    if(valor < atual->valor){
     return buscar(atual->esq, valor);
    }
-   
     return buscar(atual->dir, valor);
-   
 }
 
 No* menor_no(No* atual){
@@ -75,20 +73,20 @@ No* remover_no(No* atual, int valor){
     if(atual == NULL) return NULL;  //Arvore vazia
     if(valor < atual->valor){ 
         atual->esq = remover_no(atual->esq, valor);
-    }
-    if(valor > atual->valor){ 
+    }else if(valor > atual->valor){ 
         atual->dir = remover_no(atual->dir, valor);
-    }
-    //O No do valor foi encontrado
-    if(atual->esq == NULL && atual->dir == NULL){
-        //Eh folha
+    }else if(atual->esq == NULL && atual->dir == NULL){ 
+        //O No do valor foi encontrado 
+        // é folha
         free(atual);
         return NULL;
-    }else if(atual->esq == NULL){//Filho do lado direito
+    }else if(atual->esq == NULL){
+        //Filho do lado direito
         No* aux = atual->dir;
         free(atual);
         return aux;
-    }else if(atual->dir == NULL){//Filho do lado esquerdo
+    }else if(atual->dir == NULL){
+        //Filho do lado esquerdo
         No* aux = atual->esq;
         free(atual);
         return aux;

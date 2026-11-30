@@ -69,11 +69,6 @@ int main(){
         scanf("%d", &op);
     }
     printf("Voce saiu do sistema.");
-    
-
-    imprimir(raiz);
-
-
 
     return 0;
 }
