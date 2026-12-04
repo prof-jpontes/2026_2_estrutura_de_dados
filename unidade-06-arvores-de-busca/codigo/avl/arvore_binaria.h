@@ -39,4 +39,6 @@ int get_fb(No* no);
 
 No* rotacionar_direita(No* no);
 
+No* rotacionar_esquerda(No* no);
+
 #endif 

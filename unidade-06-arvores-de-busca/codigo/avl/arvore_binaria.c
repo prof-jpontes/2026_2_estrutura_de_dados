@@ -29,6 +29,24 @@ No* inserir_no(No* atual, int valor){
   if(fb > 1 && valor < atual->esq->valor){
     return rotacionar_direita(atual);
   }
+
+  //caso right-right
+  if(fb < -1 && valor > atual->dir->valor){
+    return rotacionar_esquerda(atual);
+  }
+
+    //caso left-right
+  if(fb > 1 && valor > atual->esq->valor){
+    atual->esq = rotacionar_esquerda(atual->esq);
+    return rotacionar_direita(atual);        
+}
+
+if(fb < 1 && valor < atual->dir->valor){
+        atual->dir = rotacionar_direita(atual->dir);
+        return rotacionar_esquerda(atual);
+}
+
+
   return atual;
 }
 
@@ -58,6 +76,15 @@ No* rotacionar_direita(No* no){
     atualizar_altura(aux1);
     return aux1;
 }
+No* rotacionar_esquerda(No* no){
+    No* aux1 = no->dir;
+    No* aux2 = aux1->esq;
+    aux1->esq = no;
+    no->dir = aux2;
+    atualizar_altura(no);
+    atualizar_altura(aux1);
+    return aux1;
+}
 
 void imprimir(No* atual){
     if(atual != NULL){
@@ -71,7 +98,7 @@ void imprimir_formatada(No* atual, int profundidade){
     if(atual != NULL){
         imprimir_formatada(atual->dir, profundidade+1);
         for(int i = 0; i < profundidade; i++){
-            printf("\t");
+            printf("  ");
         }
         printf("%d\n", atual->valor);
         imprimir_formatada(atual->esq, profundidade+1);

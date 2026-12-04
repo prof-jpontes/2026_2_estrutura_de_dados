@@ -22,7 +22,7 @@ No* processar(No* raiz, int opcao){
 
     case 2:
         printf("\n==================================\n");
-        imprimir_formatada(raiz, 0);
+        imprimir(raiz);
         printf("\n==================================\n");
         break;
     case 3:
